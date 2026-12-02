@@ -4,6 +4,8 @@ title = "Ayoub docs"
 language = "en"
 
 [build]
+build-dir = "/rand/info-mdbook/book/"
+
 create-missing = false
 
 [output.html]
