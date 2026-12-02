@@ -1,0 +1,1030 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Basic - Ayoub docs</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-cf528c82.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-1589cfc6.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ayoub docs</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/ayoubelmhamdi/info" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/ayoubelmhamdi/info/tree/master/src/matlab/basic.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <span class=fa-svg id="git-edit-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M421.7 220.3l-11.3 11.3-22.6 22.6-205 205c-6.6 6.6-14.8 11.5-23.8 14.1L30.8 511c-8.4 2.5-17.5 .2-23.7-6.1S-1.5 489.7 1 481.2L38.7 353.1c2.6-9 7.5-17.2 14.1-23.8l205-205 22.6-22.6 11.3-11.3 33.9 33.9 62.1 62.1 33.9 33.9zM96 353.9l-9.3 9.3c-.9 .9-1.6 2.1-2 3.4l-25.3 86 86-25.3c1.3-.4 2.5-1.1 3.4-2l9.3-9.3H112c-8.8 0-16-7.2-16-16V353.9zM453.3 19.3l39.4 39.4c25 25 25 65.5 0 90.5l-14.5 14.5-22.6 22.6-11.3 11.3-33.9-33.9-62.1-62.1L314.3 67.7l11.3-11.3 22.6-22.6 14.5-14.5c25-25 65.5-25 90.5 0z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="basics"><a class="header" href="#basics">Basics</a></h1>
+<hr>
+<pre><code class="language-matlab">clc        % clear command window
+clear      % clear memory
+;          % no result displayed if command is terminated with semikolon
+</code></pre>
+<h3 id="31-comments"><a class="header" href="#31-comments">3.1 Comments</a></h3>
+<pre><code class="language-matlab">% Single Comment
+%{
+    multi
+    line
+    comment!
+%}
+</code></pre>
+<pre><code class="language-matlab">% MATRICES / VECTORS
+ones(3,4)			generate 3x4 matrix filled with ones
+zeros(3,4)			generate 3x4 matrix filled with zeros
+
+m = [1,2 ; 3,4]		
+[1 2]
+[3 4]
+
+m[1,2]	get value of 1st row, 2nd column of matrix m
+m[2,:]			generates a vector with values of 2nd row 
+v = 1:5			generate vector v = [1 2 3 4 5]
+
+numel(x)	counts number of elements in x (works for vectors &amp; matrix)
+
+
+
+COMMENTS						
+%			code on current line will be ignored
+%%			new comment-section
+
+
+
+CONSTANTS						
+pi			Pi
+exp(1)			e^1 (Eulersche Zahl)
+
+
+
+FUNCTIONS (anonymous)					
+name =@(x) x^2;		define function name=x^2 with x as input
+name(2);			computes functionvalue of function name at x=2
+
+name2 =@(a,b) a^2 + b^2;	define function f=a^2+b^2 with a and b as input
+name2(2,3);		computes functionvalue of function name2 at 2
+
+
+
+IMPLIZIT PLOTS!
+ezplot('x.^3 + x.*y + y.^2 - 36',[-10 10 -10 10]);
+
+[x,fval] = fminsearch(@(x)  x(1).^2 + x(2).^2, [2 1])
+
+WRITE TO CONSOLE
+fprintf('message with %s', 'asd');
+disp('message with asd');
+
+ERROR MESSAGE IN RED
+fprintf(2,'my error(warning) message in RED!\n' );
+</code></pre>
+<h3 id="cells"><a class="header" href="#cells"><code>CELLS</code></a></h3>
+<pre><code class="language-matlab">C = cell(3,1);                 % initialize cellarray (3x1)
+C(1) = cellstr('test1');       % convert string to cellarray
+C(3) = cellstr('test2');       % convert string to cellarray
+disp(C);                       % display cellarray (1 empty value)
+disp(C(~cellfun('isempty',C))  % delete empty entries
+
+% convert cell to string
+C = cell({'t1','t2',''});  % generate cell
+str1 = char(C(1));         % convert 1st element of cell-array 
+str2 = char(C(2));         % convert 2nd element of cell-array 
+str3 = char(C(3));         % empty 1-by-0 matrix
+</code></pre>
+<h3 id="22-clearing-data"><a class="header" href="#22-clearing-data">2.2 Clearing Data</a></h3>
+<pre><code class="language-matlab">clc % Clear command window (does not clear variables)
+clf % Clear figures
+
+clear % Clear everything
+clear all % Clear everything
+
+clear &lt;variable&gt; % Clear single variable
+</code></pre>
+<h3 id="23-configure-output"><a class="header" href="#23-configure-output">2.3 Configure Output</a></h3>
+<pre><code class="language-matlab">format compact % Keeps output compact!
+</code></pre>
+<h3 id="24-stop-execution"><a class="header" href="#24-stop-execution">2.4 Stop Execution</a></h3>
+<p>Use <code>CTRL-c</code> to stop executing a particular command!</p>
+<h3 id="25-precision"><a class="header" href="#25-precision">2.5 Precision</a></h3>
+<p>Precision is set to 15 digits by default. But you can configure that!</p>
+<h2 id="3-basic-matlab-syntax-reference"><a class="header" href="#3-basic-matlab-syntax-reference">3. Basic MATLAB Syntax Reference</a></h2>
+<p>Click on New Script to start creating a new script!</p>
+<h3 id="31-comments-1"><a class="header" href="#31-comments-1">3.1 Comments</a></h3>
+<p><a href="#top">go to top</a></p>
+<pre><code class="language-matlab">% Single Comment
+
+%{
+    multi
+    line
+    comment!
+%}
+</code></pre>
+<p>You can also use <code>CTRL-r</code> to comment and <code>CTRL-t</code> to uncomment!</p>
+<h3 id="32-variables"><a class="header" href="#32-variables">3.2 Variables</a></h3>
+<p>Everything is a <code>double</code> by default in MATLAB.</p>
+<pre><code class="language-matlab">a = 5 % a is now 5! Yay!
+</code></pre>
+<p>Data Types:</p>
+<ul>
+<li>int8, int16, int32, int64</li>
+<li>char</li>
+<li>logical (Booleans)</li>
+<li>double</li>
+<li>single (Value without a decimal place)</li>
+<li>uint8</li>
+</ul>
+<h4 id="more-on-variables"><a class="header" href="#more-on-variables"><strong>More On Variables</strong></a></h4>
+<pre><code class="language-matlab">c1 = 'A'
+class(c1) % Prints the class/type of the variable!
+
+s1 = 'A string'
+class(s1) % With single quotes, the class is 'char'
+
+s2 = "A string"
+class(s2) % With double quotes, the class is 'string'
+
+5 &gt; 2 % Logical 1
+b1 = true % Logical 1
+</code></pre>
+<p>To get the maximum number you can store, you can use these! The maximum and minimums differ depending on the number type. The example list I’m writing below is non-exhaustive.</p>
+<pre><code class="language-matlab">% For ints
+intmax('int8')
+intmin('int8')
+
+% For doubles
+realmax
+
+% For singles
+realmax('single')
+</code></pre>
+<h3 id="33-basic-operations"><a class="header" href="#33-basic-operations">3.3 Basic Operations</a></h3>
+<p>I really shouldn’t need to explain this… You can use MATLAB like a calculator, and the results can go into variables!</p>
+<pre><code class="language-matlab">a = 1 + 2 + 3 + 4 + 5
+
+5 + 5 % Add
+5 - 5 % Subtract
+5 * 5 % Multiply
+5 / 5 % Divide
+5 ^ 4 % Exponent
+mod(5, 4) % Mod (get remainder)
+
+% NOTE! MATLAB doesn't have increment and decrement operators. So you can't do stuff like a++, b--, etc.
+</code></pre>
+<h3 id="34-casting"><a class="header" href="#34-casting">3.4 Casting</a></h3>
+<pre><code class="language-matlab">v2 = 8
+v3 = int8(v2) % Like so!
+</code></pre>
+<p>Just write the appropriate class identifier and use it like a function!</p>
+<h3 id="35-printing-and-displaying"><a class="header" href="#35-printing-and-displaying">3.5 Printing and Displaying</a></h3>
+<pre><code class="language-matlab">% Use this to display vectors and numbers!
+disp(some_vector_variable)
+
+% Use this to print strings!
+fprintf("Hello world!")
+
+% sprintf prints as a string
+sprintf('5 + 4 = %d\n', 5 + 4)
+% With the %d here, it transplants the next variable argument into the string!
+</code></pre>
+<h3 id="36-user-input"><a class="header" href="#36-user-input">3.6 User Input</a></h3>
+<p>Using the <code>;</code> suppresses the input printout after the user has entered the input!</p>
+<blockquote>
+<p>Note: <code>"</code> might not work in some versions of MATLAB as a string delineator. Use <code>'</code> in that case.</p>
+</blockquote>
+<p><strong>String Input</strong></p>
+<pre><code class="language-matlab">% String Input
+% Notice the '' escapes the second quote
+name = input('What''s your name : ', 's');
+
+% Let's use this if statement to print the input out! (~ means not)
+if ~isempty(name)
+    fprinf('Hello %s\n', name)
+end
+</code></pre>
+<p><strong>Vector Input</strong></p>
+<pre><code class="language-matlab">vInput = input('Enter a vector : ');
+disp(vInput)
+</code></pre>
+<h3 id="37-useful-math-functions"><a class="header" href="#37-useful-math-functions">3.7 Useful Math Functions</a></h3>
+<p><code>help elfun</code> for a whole list of math functions</p>
+<pre><code class="language-matlab">randi([10, 20]) % Random int
+abs(-1) % Returns 1
+floor(2.45) % Returns 2
+ceil(2.45) % Returns 3
+round(2.45) % Returns 2
+exp(1) % e^x
+log(100) % Log base e (ln)
+log10(100) % Log base 10
+log2(100) % Log base 2
+sqrt(100) % Square root
+deg2rad(90)
+rad2deg(3.14)
+</code></pre>
+<h3 id="38-conditionals"><a class="header" href="#38-conditionals">3.8 Conditionals</a></h3>
+<pre><code class="language-matlab">&gt; % More than
+&lt; % Less than
+&gt;= % More than or equal to
+&lt;= % Less than or equal to
+== % Equal to
+~= % Not equal to
+
+|| % Or
+&amp;&amp; % And
+~ % Not
+</code></pre>
+<p><strong>If block</strong></p>
+<pre><code class="language-matlab">if &lt;condition&gt;
+    &lt;do something&gt;
+elseif &lt;condition&gt;
+    &lt;do something else&gt;
+else
+    &lt;do something entirely different&gt;
+end % REMEMBER TO END!!!
+</code></pre>
+<p><strong>Switch Statement</strong></p>
+<pre><code class="language-matlab">switch score
+    case 1
+        disp("Aw")
+    case 2
+        disp("Better")
+    case 3
+        disp("You get the point")
+    otherwise
+        disp("WHO NAMED IT OTHERWISE OMG")
+end % REMEMBER TO END
+</code></pre>
+<h3 id="39-vectors"><a class="header" href="#39-vectors">3.9 Vectors</a></h3>
+<p>They’re one dimensional rows or columns!</p>
+<p><strong>THE INDEXING FOR MATLAB STARTS AT 1, NOT 0!!!!</strong></p>
+<pre><code class="language-matlab">% Row Vectors
+vector_1 = [5 3 2 1] % Yep!
+vector_2 [5, 3, 2, 1] % Both are valid ways!
+
+% Column Vectors
+vector_3 = [5; 3; 2; 1]
+
+% Index into the vectors
+vector_1(1) % 5
+vector_1(end) % 1 (Last value)
+vector([1 2 3]) % Get first, second, and third value in vector
+
+% Get range
+vector_1(1:3) % First to third
+
+% Change at index
+vector_1(1) = 6
+
+% Transpose Vector
+a = [1 2 3]
+a' % This is now 1, 2, 3 as a column!
+</code></pre>
+<p><strong>Vector Operations</strong></p>
+<pre><code class="language-matlab">a = [2; 3; 4]
+b = [1 2 3]
+
+a * b
+% 2 4 6
+% 3 6 9
+% 4 8 2
+</code></pre>
+<h3 id="310-vector-methods"><a class="header" href="#310-vector-methods">3.10 Vector Methods</a></h3>
+<pre><code class="language-matlab">vector_1 = [1 2 3 4 5]
+length(vector_1)
+sort(vector_1, 'descend')
+
+% Create ranges
+5 : 10 % Gives you [5 6 7 8 9 10]
+2 : 2 : 10 % Gives you [2 4 6 8 10]
+
+% Concatenate
+a = [1 2 3]
+b = [4 5 6]
+[a b] % [1 2 3 4 5 6]
+
+% Dot Product (Either...)
+a * b' % Transpose as needed
+dot(a, b) % Self explanatory
+
+% Cross Product
+cross(a, b) % Nice
+
+% Linspace
+linspace(1, 20, 4) % Generates 4 numbers equally spaced between 1 and 20
+
+% Logspace
+logspace(1, 3, 3) % Like linspace, but the spacing is logarithmic
+</code></pre>
+<h3 id="311-matrices"><a class="header" href="#311-matrices">3.11 Matrices</a></h3>
+<p>It’s MATLAB, not Vector lab.</p>
+<pre><code class="language-matlab">matrix_a = [2 3 4; 4 6 8] % 2 rows, 3 columns (2x3)
+
+length(matrix_a) % Gets you 3 (columns)
+numel(matrix_a) % Number of values in matrix (6)
+size(matrix_a) % Rows, then Columns (2 3)
+
+% Generate random matrices!
+randi([10, 20], 2)
+
+% Index into matrices
+a = [1 2 3; 4 5 6; 7 8 9]
+
+a(1, 2) = 22 % Index into single value
+a(1, :) = 25 % Change all row values
+a(:, 2) % Change all column values
+a(end, 1) % Last row
+a(1, end) % Last column
+
+% To delete a value, just literally put a semicolon at the end.
+a(1, 2) = ;
+
+% Multiply matrices
+a * b
+
+% Element-wise multiplication
+a .* b % Take note of the period!
+
+% Other matrix stuffffff
+a - b
+a + b
+</code></pre>
+<h3 id="312-matrix-methods"><a class="header" href="#312-matrix-methods">3.12 Matrix Methods</a></h3>
+<p>The list is not exhaustive!</p>
+<h4 id="construction"><a class="header" href="#construction"><strong>Construction</strong></a></h4>
+<p>Use the <code>help</code> command to find out how these work! They’re overloaded functions.</p>
+<pre><code class="language-matlab">eye()
+ones()
+zeros()
+diag()
+</code></pre>
+<h4 id="mathematical-operations"><a class="header" href="#mathematical-operations"><strong>Mathematical Operations</strong></a></h4>
+<pre><code class="language-matlab">sqrt(a) % Square root all values in matrix
+sum(a) % Sum all columns
+sum(a, 'all') % Sum all entries
+
+prod(a) % Multiply all column values
+
+cumsum(a, 'reverse') % Cumulative sum. First row stays the same, each row after is the sum of the preceding and current row (reverse makes it go in reverse)
+cumsum(a) % Or if you don't want it reversed..
+cumprod(a) % Cumulative product.
+
+det() % Determinant
+inv() % Inverse
+</code></pre>
+<h4 id="conditionals-and-indexing"><a class="header" href="#conditionals-and-indexing"><strong>Conditionals and Indexing</strong></a></h4>
+<pre><code class="language-matlab">isequal(a, b) % Check for equality
+a &gt; 3 % Apply conditional to all entries
+find(a &gt; 24) % Gives you index of entries that fulfill the condition
+</code></pre>
+<h4 id="transformations"><a class="header" href="#transformations"><strong>Transformations</strong></a></h4>
+<pre><code class="language-matlab">fliplr(a) % Flip left to right
+flipud(a) % Flip up down
+
+rot90(a) % Rotate 90 degrees
+rot90(a, 2) % Rotate 180 degrees
+
+reshape(a, 2, 6) % Reshape into 2x6, it's like numpy!
+repmat(a, 2, 1) % Duplicate matrix into new matrix. Eg. If original matrix was 3x3, doing repmat(a, 2, 1) makes it 6x3
+
+repelem(m3, 2, 1) % Duplicates ELEMENTS, so in this case, each element is duplicated twice in terms of the row
+</code></pre>
+<h3 id="313-for-loops"><a class="header" href="#313-for-loops">3.13 For Loops</a></h3>
+<p>For loops! It’s pretty Pythonic. It iterates through a range.</p>
+<pre><code class="language-matlab">% Loop from 1 to 10 and print it
+for i = 1:10
+    disp(i)
+end % REMEMBER TO END
+
+% MORE EXAMPLES
+
+% Print every value in matrix
+a = [1 2 3; 4 5 6]
+for i = 1:2
+    for j = 1:3
+        disp(a(i, j))
+    end
+end
+
+% Print for undetermined length
+b = [6 7 8]
+for i = 1:length(b)
+    disp(b(i))
+end
+</code></pre>
+<h3 id="314-while-loops"><a class="header" href="#314-while-loops">3.14 While Loops</a></h3>
+<pre><code class="language-matlab">i = 1 % You must create the variable first!
+
+while i &lt; 20
+    if(mod(i, 2)) == 0
+        disp(i)
+        i = i + 1; % Semicolon suppresses the print
+        continue
+    end % This end is for i
+
+    i = i + 1;
+    if i &gt;= 10
+        break
+    end
+end
+</code></pre>
+<h3 id="315-cell-arrays"><a class="header" href="#315-cell-arrays">3.15 Cell Arrays</a></h3>
+<p>You can store data of multiple types</p>
+<pre><code class="language-matlab">cell_A = {'Hi', 35, [25 8 19]}
+cell_B = cell(5) % Create the cell spaces first
+
+cell_A{1} % Get first element
+cell_A{3}(2) % Index further
+cell_A{4} = 'Something else'
+cell_A(4) = ; % Delete
+
+for i = 1:length(cell_A)
+    disp(cell_A{i})
+end
+
+% You can cast character arrays into cell arrays too!
+a = ['A', 'BB', 'CCC']
+char_array = cellstr(a)
+</code></pre>
+<h3 id="316-strings"><a class="header" href="#316-strings">3.16 Strings</a></h3>
+<p>Strings are vectors of characters!</p>
+<pre><code class="language-matlab">str_1 = 'I am a string'
+length(str_1)
+
+% Index into a string
+str_1(1)
+str_1(3:4) % Slices
+
+% Concatenation
+str = strcat(str1, ' and now I''m longer!')
+
+% Look for substring
+strfind(str, 'a') % Returns indexes of all found substrings
+
+% Replace string
+strrep(str, 'longer', 'bigger')
+
+% Split string
+str_array = strsplit(str, ' ') % Splits at all spaces. Makes a string array
+
+% Convert numbers to string
+int2str(99)
+num2str(3.14)
+
+% Check for equality
+strcmp(str1, str2)
+
+% Check if is char
+ischar('Rawr!11!!1')
+
+% Check if a string is just made of letters
+isletter('num 2') % Logical 0
+isstrprop('word2', 'alpha')
+
+% Check if string is made of alphanumeric characters
+isstrprop('word2', 'alphanum') % Logical 1
+
+% Sort
+sort(str, 'descend')
+
+% Delete whitespace (it's like .strip() in python)
+strtrim(str)
+
+% Lower and Uppercase conversion
+lower(str)
+upper(str)
+</code></pre>
+<h3 id="317-structures"><a class="header" href="#317-structures">3.17 Structures</a></h3>
+<p>Custom data types! Think C++ structs! Or Python dictionaries/maps.</p>
+<pre><code class="language-matlab">methyl_struct = struct('name', 'methylDragon', ... % the ... lets you skip down to the next line (:
+'species', ' Dragon')
+
+disp(methyl_struct.name) % methylDragon
+
+% Add a new field!
+methyl_struct.sound = 'Rawr'
+
+% Delete a field
+methyl_struct = rmfield(methyl_struct, 'sound')
+
+% Check if field exists
+isfield(methyl_struct, 'species')
+
+% Get all field names
+fieldnames(methyl_struct)
+
+% Store structures in vectors!
+a(1) = methyl_struct
+</code></pre>
+<h3 id="318-tables"><a class="header" href="#318-tables">3.18 Tables</a></h3>
+<p>Tables are labelled rows of data in a table format</p>
+<p>Get <code>help table</code> if you need help.</p>
+<pre><code class="language-matlab">a = {'A'; 'B'; 'C'; 'D'};
+b = [29; 42; 1; 2]
+c = {'AA', 'BB', 'CC', 'DD'}
+
+% Create a table!!! We'll specify a as the index now
+test_table = table(a, b, c, 'RowName', a)
+
+% You can do cool stuff with tables!
+mean(test_table.b) % For example.. find the means
+
+% Add new fields
+test_table.d = [1; 2; 3]
+
+% Pull specific entries
+test_table({'A', 'B'}, :) % This defaults to using the RowName as indexer
+
+% Pull specific entries, using another row
+a(ismember(test_table.b, {29, 42},:)
+</code></pre>
+<h3 id="319-file-io"><a class="header" href="#319-file-io">3.19 File IO</a></h3>
+<pre><code class="language-matlab">% Let's just make a random matrix first
+rand_matrix = randi([10, 50], 8)
+
+% Let's save and load some files!
+save sampdata.dat rand_matrix -ascii
+load sampdata.dat
+disp sampdata
+type sampdata.dat
+
+% We can save variables in a file as well!
+save params % Leaving no arguments saves all variables you have on hand
+load params
+who % Display it on the screen
+a = 123
+save -append params a % This appends to the normal variable
+</code></pre>
+<h3 id="320-eval"><a class="header" href="#320-eval">3.20 Eval</a></h3>
+<p>If you know Python you should know what this does already.</p>
+<p>Eval executes strings as code!</p>
+<pre><code class="language-matlab">toExecute = spritnf('total = %d + %d', 5, 4)
+eval(toExecute) % Executes it as:
+% total = 5 + 4
+</code></pre>
+<h3 id="321-pausing"><a class="header" href="#321-pausing">3.21 Pausing</a></h3>
+<p>You can pause in MATLAB too! Think of it like Arduino <code>delay()</code> or Python <code>time.sleep()</code></p>
+<pre><code class="language-matlab">pause(5) % Pause for 5 seconds
+
+pause off % Disable pause
+pause on % Enable pause
+</code></pre>
+<h2 id="4-functional-and-oop-matlab"><a class="header" href="#4-functional-and-oop-matlab">4. Functional and OOP MATLAB</a></h2>
+<h3 id="41-functions"><a class="header" href="#41-functions">4.1 Functions</a></h3>
+<p>Functions have to come at the <strong>end</strong> of your file!</p>
+<p>Local and global variable rules still apply! Local variables defined in functions don’t change outside of the function! Just take note!</p>
+<pre><code class="language-matlab">% Function to calculate volume
+% The return is defined by the name preceding the =
+% The name of the function is the name following the =
+
+% In this case, the return is 'vol' and the function name is 'cylinderVol'
+function vol = cylinderVol(radius, height)
+    vol = pi radius^2 * height
+end
+
+% Let's try another one! This time a function with no arguments
+function randNum = getRandomNum
+    randNum = randi([1, 100])
+end
+
+% Return more than one value
+[coneV, cylVol] = getVols(10, 20) % I'll call the function here, and define it below
+
+function [coneVol, cylinVol] = getVols(radius, height)
+    cylinVol = pi * radius^2 * height
+    coneVol = 1/3 * cylinVol
+end
+
+% Variable Number of Arguments
+function sum = getSum(varargin)
+    sum = 0;
+    for k = 1:length(varargin)
+        sum = sum + varargin{k}(1);
+    end
+end
+
+% Return variable number of outputs
+function [varargout] = getNumbers(howMany)
+    for k = 1:howMany
+        varargout{1}(k) = k;
+    end
+end
+</code></pre>
+<h3 id="42-anonymous-functions"><a class="header" href="#42-anonymous-functions">4.2 Anonymous Functions</a></h3>
+<p>No named functions! Think lambda in python</p>
+<pre><code class="language-matlab">cubeVol = @ (l, w, h) l * w * h; % (input) output
+
+a = cubeVol(2, 2, 2) % Gives you 8! Correct!
+</code></pre>
+<p><strong>Pass Function to another Function</strong></p>
+<p>Think decorators!</p>
+<p>Source: https://www.youtube.com/watch?v=NSSTkkKRabI</p>
+<pre><code class="language-matlab">mult3 = @ (x) x * 3;
+sol = doMath(mult3, 4)
+
+function sol = doMath(func, num)
+    sol = func(num);
+end
+</code></pre>
+<p><strong>Returning Functions</strong></p>
+<p>Source: https://www.youtube.com/watch?v=NSSTkkKRabI</p>
+<pre><code class="language-matlab">mult4 = doMath2(4);
+sol2 = mult4(5)
+
+function func = doMath2(num)
+    func = @(x) x * num;
+end
+</code></pre>
+<h3 id="43-recursive-functions"><a class="header" href="#43-recursive-functions">4.3 Recursive Functions</a></h3>
+<p>They call themselves!</p>
+<pre><code class="language-matlab">function val = factorial(num)
+if num == 1
+    val = 1;
+else
+    val = num * factorial(num - 1);
+end
+end
+</code></pre>
+<h3 id="44-classes"><a class="header" href="#44-classes">4.4 Classes</a></h3>
+<p>Static members are shared amongst all members of a class</p>
+<pre><code class="language-matlab">classdef Shape
+    properties % Variables!!!
+        height
+        width
+    end
+
+    methods(Static)
+        function out = setGetNumShapes(data)
+            % Persistent values are shared by all objects also
+            persistent Var;
+            if isempty(Var)
+                Var = 0;
+            end
+            if nargin % Number of input arguments
+                Var = Var + data
+            end
+            out = Var;
+        end
+    end
+
+    methods
+        % Define a constructor
+        function obj = Shape(height, width)
+            obj.height = height
+            obj.width = width
+            obj.setGetNumShapes(1)
+        end
+        % Overloaded disp function
+        % If you don't know what overloading is, check my C++ tutorial. It basically overwrites the functionality of a pre-existing function if the argument number matches
+        function disp(obj)
+            fprintf('Height : %.2f / Width : %.2f\n', obj.height, obj.width)
+        end
+        function area = getArea(obj)
+            area = obj.height * obj.width;
+        end
+        % Overload Greater Than function
+        function tf = gt(obja, objb)
+            tf = obja.getArea &gt; objb.getArea
+        end
+    end
+end
+</code></pre>
+<p><strong>Let’s try using it!</strong></p>
+<pre><code class="language-matlab">a1 = Shape(10, 20)
+disp(a1)
+Shape.setGetNumShapes
+a1.getArea
+
+a2 = Shape(5, 10)
+disp(a2)
+Shape.setGetNumShapes
+
+a1 &gt; a2
+</code></pre>
+<h3 id="45-class-inheritance"><a class="header" href="#45-class-inheritance">4.5 Class Inheritance</a></h3>
+<pre><code class="language-matlab">classdef Trapezoid &lt; Shape % Trapezoid inherits from Shape
+
+    properties
+        width2
+    end
+
+    methods
+        function obj = Trapezoid(height, width, width2)
+            obj@Shape(height,width) % The @ sign means you're taking it from the parent
+            % In this case we're using Shape's constructor!
+            obj.width2 = width2
+        end
+        function disp(obj)
+            fprint('Height : %.2f / Width : %.2f / Width2 : %.2f', obj.height, obj.width, obj.width2);
+        end
+        function area = getArea(obj)
+            area = (obj.height/2) * (obj.width + obj.width2);
+        end
+    end
+end
+</code></pre>
+<p><strong>Let’s try it out!</strong></p>
+<pre><code class="language-matlab">a3 = Trapezoid(10, 4, 6)
+disp(a3)
+a3.getArea
+</code></pre>
+<h2 id="5-plotting"><a class="header" href="#5-plotting">5. Plotting</a></h2>
+<h3 id="51-plotting-in-matlab"><a class="header" href="#51-plotting-in-matlab">5.1 Plotting in MATLAB</a></h3>
+<p>Source: https://www.youtube.com/watch?v=NSSTkkKRabI</p>
+<p><code>help plot</code> for help!</p>
+<pre><code class="language-matlab">xVals = 1:5
+yVals = [2 4 8 5 9]
+yVals2 = [1 5 7 6 8]
+
+figure(1)
+plot(xVals, yVals, 'g+', 'LineWidth', 2)
+hold on % Draw over what was plotted, keep plot settings
+plot(xVals, yVals2, 'k*')
+legend('yVals', 'yVals2')
+
+grid on % Turn grid on
+
+xlabel('Days')
+ylabel('Money')
+title('Money Made Today')
+figure(2)
+bar(xVals, yVals, 'r')
+
+% Colors : blue(b), black(k), cyan(c), green(g),
+% magenta(m), red(r), yellow(y), white(y)
+% Plot Symbols : . o x + * s d v ^ &lt; &gt; p h
+% Line Types : -, :, -., - -
+
+% Set font weights and the like
+% gca is the axis object, gcf is the figure object
+set(gca, 'FontWeight', 'bold', 'FontSize', 20, 'color', 'white');
+set(gcf, 'color', 'white')
+
+clf % Delete all figures
+</code></pre>
+<h4 id="example-sinusoid-with-time"><a class="header" href="#example-sinusoid-with-time"><strong>Example Sinusoid with Time</strong></a></h4>
+<pre><code class="language-matlab">y = A.*cos(2*pi .* t/T - 2*pi .* x/lambda + phi0);
+</code></pre>
+<h3 id="52-3d-plotting-in-matlab"><a class="header" href="#52-3d-plotting-in-matlab">5.2 3D Plotting in MATLAB</a></h3>
+<h4 id="3d-plots-and-meshgrids"><a class="header" href="#3d-plots-and-meshgrids"><strong>3D Plots and Meshgrids</strong></a></h4>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="assets/1553825732887.png" alt="1553825732887"><span class="img-wrapper"><img src="assets/1553825732887.png" alt="1553825732887"></span></label></p>
+<pre><code class="language-matlab">plot3() % Use this instead of plot2!
+
+% Example
+t = 0: pi/50 : 10*pi;
+plot3(sin(t), cos(t), t)
+
+% Meshgrids
+meshgrid()
+</code></pre>
+<h4 id="surfaces"><a class="header" href="#surfaces"><strong>Surfaces</strong></a></h4>
+<pre><code class="language-matlab">% Plot surfaces
+cylinder()
+sphere()
+
+surf() % Plot a surface
+isosurface() % For when plotting normal surfaces are too hard
+contour() % Plot a contour map instead
+</code></pre>
+<h4 id="vector-fields"><a class="header" href="#vector-fields"><strong>Vector Fields</strong></a></h4>
+<pre><code class="language-matlab">quiver() % 2D
+quiver3() % 3D
+
+colorbar % Add a colorbar!
+</code></pre>
+<h2 id="6-intermediate-and-advanced-math"><a class="header" href="#6-intermediate-and-advanced-math">6. Intermediate and Advanced Math</a></h2>
+<h3 id="61-vector-calculus"><a class="header" href="#61-vector-calculus">6.1 Vector Calculus</a></h3>
+<pre><code class="language-matlab">gradient()
+divergence()
+curl()
+del2() % Discrete laplacian
+</code></pre>
+<pre><code>                            .     .
+                         .  |\-^-/|  .    
+                        /| } O.=.O { |\
+</code></pre>
+<p>​</p>
+<hr>
+<p><a href="https://www.buymeacoffee.com/methylDragon"><img src="./assets/COFFEE%20BUTTON%20%E3%83%BE(%C2%B0%E2%88%87%C2%B0%5E).png" alt="Yeah! Buy the DRAGON a COFFEE!"></a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../matlab/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../matlab/loop.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../matlab/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../matlab/loop.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
